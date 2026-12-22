@@ -270,7 +270,7 @@ export function RecruitmentPortal(){return <Portal role="recruitment"/>;}
 export function SchedulePortal(){return <Portal role="schedule"/>;}
 export function SubscriptionPortal(){return <Portal role="subscription"/>;}
 export function AdminPortal(){return <Portal role="admin"/>;}
-\n
+
 function NurseResume({person,privateView=false}:{
   person:{name:string;sub:string;category:string;detail:string;status:string;id:string};
   privateView?:boolean
