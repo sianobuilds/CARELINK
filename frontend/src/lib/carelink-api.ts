@@ -1,5 +1,5 @@
 const BASE =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8001"\;
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8001";
 
 async function request(path: string, options: RequestInit = {}) {
   const response = await fetch(`${BASE}/api/v2${path}`, {
@@ -72,27 +72,7 @@ export const carelinkExtendedApi = {
     }),
 };
 
-export const carelinkExtendedApi = {
-  matching: (patientId: number) =>
-    request(`/matching/${patientId}`),
 
-  careRecords: (patientId?: number) =>
-    request(`/care-records${patientId ? `?patient_id=${patientId}` : ""}`),
-
-  createCareRecord: (data: object) =>
-    request("/care-records", {
-      method: "POST",
-      body: JSON.stringify(data),
-    }),
-
-  documents: () => request("/documents"),
-
-  createDocument: (data: object) =>
-    request("/documents", {
-      method: "POST",
-      body: JSON.stringify(data),
-    }),
-};
 
 export const carelinkBusinessApi = {
   plans: () => request("/subscriptions/plans"),

@@ -2,7 +2,7 @@
 
 import {useEffect,useRef,useState} from "react";
 
-const API=process.env.NEXT_PUBLIC_API_URL||"http://localhost:8001"\;
+const API=process.env.NEXT_PUBLIC_API_URL||"http://localhost:8001";
 
 export default function FieldPage(){
   const canvas=useRef<HTMLCanvasElement>(null);

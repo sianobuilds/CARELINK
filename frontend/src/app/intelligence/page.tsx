@@ -3,7 +3,7 @@
 import {useEffect,useState} from "react";
 import {BrainCircuit,AlertTriangle,Users,CalendarDays,RefreshCw} from "lucide-react";
 
-const API=process.env.NEXT_PUBLIC_API_URL||"http://localhost:8001"\;
+const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8001";
 
 export default function IntelligencePage(){
   const [patientId,setPatientId]=useState("");

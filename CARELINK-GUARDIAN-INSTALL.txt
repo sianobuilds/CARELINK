@@ -1,0 +1,11 @@
+CARELINK 보호자 포털 수정본
+
+압축 내부 경로는 frontend/... 입니다. 반드시 CARELINK 프로젝트 최상위 폴더에서 압축을 풀어 기존 파일을 덮어쓰세요.
+
+포함 파일:
+- frontend/src/components/business-portals.tsx (GuardianPortal export 포함)
+- frontend/src/app/guardian/page.tsx
+
+적용 후: cd frontend && npm run build
+실행: npm run dev
+접속: http://localhost:3000/guardian

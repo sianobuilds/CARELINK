@@ -1,0 +1,3 @@
+CARELINK patch: nurse directory + monthly visit calendar
+Copy the two files under frontend/ into the matching paths in your CARELINK project.
+Then restart the frontend dev server. No package installation is required.

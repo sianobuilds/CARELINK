@@ -1,0 +1,20 @@
+CARELINK center workspace update
+
+1. Subscription UX:
+- ChatGPT-style plan selection with Starter / Professional / Business tiers.
+- Monthly and annual billing cycle toggle.
+- Selected plan summary and simulated checkout step.
+- Clearly marked demo-only pricing; no real card payment, renewal, refund, or tax invoice integration.
+
+2. Visit calendar:
+- Monthly calendar grid with per-day visit entries.
+- Month navigation and today shortcut.
+- Selecting a date opens its daily agenda with exact visit times, patient, assigned nurse, specialty, location, duration estimate, and status.
+- Day/month view toggle and nurse filter.
+- Nurse workload cards show assigned patient count, total visits, upcoming/in-progress visits, and patient names.
+
+3. Demo data only:
+- Existing API-backed visit/patient/nurse loading is retained.
+- Calendar uses visit date values available in the center workspace.
+- Pricing is illustrative and not a confirmed commercial price.
+- Payment gateway integration is not included.

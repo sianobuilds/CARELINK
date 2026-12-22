@@ -1,66 +1,10 @@
 "use client";
+import Link from "next/link";
+import { Building2, Stethoscope, HeartHandshake, ArrowRight, ShieldCheck } from "lucide-react";
 
-import {useState} from "react";
-import {useRouter} from "next/navigation";
-import {ShieldCheck} from "lucide-react";
-
-export default function LoginPage(){
-  const router=useRouter();
-  const [email,setEmail]=useState("");
-  const [password,setPassword]=useState("");
-  const [error,setError]=useState("");
-  const [loading,setLoading]=useState(false);
-
-  async function submit(e:React.FormEvent){
-    e.preventDefault();
-    setLoading(true);
-    setError("");
-
-    try{
-      const base=process.env.NEXT_PUBLIC_API_URL||"http://localhost:8001"\;
-      const r=await fetch(`${base}/api/v2/security/login`,{
-        method:"POST",
-        headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({email,password})
-      });
-      const d=await r.json();
-      if(!r.ok)throw new Error(d.detail||"로그인에 실패했습니다.");
-
-      // Demo token storage. Production should use secure HttpOnly cookies.
-      sessionStorage.setItem("carelink_token",d.access_token);
-      sessionStorage.setItem("carelink_user",JSON.stringify(d.user));
-      router.push("/admin");
-    }catch(e:any){setError(e.message);}
-    finally{setLoading(false);}
-  }
-
-  return <main style={{
-    minHeight:"100vh",background:"#f4f1e8",
-    display:"grid",placeItems:"center",padding:20,
-    fontFamily:"Arial,sans-serif",color:"#3b4135"
-  }}>
-    <form onSubmit={submit} style={{
-      width:"100%",maxWidth:420,boxSizing:"border-box",
-      background:"#fffdf7",border:"1px solid #e5dfd1",
-      borderRadius:18,padding:34
-    }}>
-      <div style={{color:"#75845f",fontSize:12,letterSpacing:3,fontWeight:700}}>CARELINK</div>
-      <ShieldCheck size={35} style={{marginTop:25,color:"#75845f"}}/>
-      <h1>센터 관리자 로그인</h1>
-      <p style={{color:"#888",fontSize:13}}>방문간호 통합 운영 관리 시스템</p>
-      <label style={{fontSize:13}}>이메일</label>
-      <input required type="email" value={email}
-        onChange={e=>setEmail(e.target.value)}
-        style={{display:"block",width:"100%",boxSizing:"border-box",padding:13,margin:"8px 0 18px",border:"1px solid #ddd7ca",borderRadius:8}}/>
-      <label style={{fontSize:13}}>비밀번호</label>
-      <input required type="password" value={password}
-        onChange={e=>setPassword(e.target.value)}
-        style={{display:"block",width:"100%",boxSizing:"border-box",padding:13,margin:"8px 0 18px",border:"1px solid #ddd7ca",borderRadius:8}}/>
-      {error&&<p style={{color:"#a34e45",fontSize:13}}>{error}</p>}
-      <button disabled={loading} style={{
-        width:"100%",padding:14,border:0,borderRadius:8,
-        background:"#687854",color:"white",fontWeight:700,cursor:"pointer"
-      }}>{loading?"로그인 중...":"로그인"}</button>
-    </form>
-  </main>;
-}
+const roles = [
+  {href:"/carelink", title:"방문간호센터 관리자", subtitle:"센터 운영 · 환자 및 간호사 관리", desc:"전체 환자와 간호 인력, 배정·방문 일정·간호 기록·채용·구독을 관리합니다.", icon:Building2, tone:"olive", bullets:["센터 전체 환자·간호사 현황","간호사별 담당 환자 및 월간 일정","기록 검토·문서·정산·구독"]},
+  {href:"/nurse-portal", title:"방문간호사", subtitle:"전문직 구인구직 · 개인 업무", desc:"전문 프로필을 등록하고 채용공고에 지원하며 본인에게 배정된 환자와 방문 업무를 관리합니다.", icon:Stethoscope, tone:"blue", bullets:["전문 분야별 채용공고 검색·지원","면허·경력·근무 가능 일정 관리","내 담당 환자·방문 일정·간호 기록"]},
+  {href:"/guardian", title:"환자 · 보호자", subtitle:"우리 가족 방문간호 서비스", desc:"연결된 어르신 한 분의 간호사 매칭, 방문 일정, 간호 기록과 조치 결과를 확인합니다.", icon:HeartHandshake, tone:"clay", bullets:["연결된 어르신 정보만 조회","간호사 검색·방문간호 신청","방문 결과·사진·측정값·조치사항 확인"]}
+];
+export default function LoginPage(){return <main style={{minHeight:"100vh",background:"#f4f2e9",padding:"48px 22px",color:"#343b30"}}><div style={{maxWidth:1120,margin:"0 auto"}}><Link href="/" style={{display:"inline-flex",alignItems:"center",gap:10,color:"inherit",textDecoration:"none",fontWeight:800,letterSpacing:1}}><span style={{background:"#788465",color:"white",borderRadius:12,padding:10}}>♥</span> CARELINK <small style={{fontSize:10,color:"#8a8d7c",letterSpacing:2}}>VISITING CARE PLATFORM</small></Link><div style={{margin:"54px 0 30px"}}><div style={{fontSize:11,letterSpacing:3,color:"#7c8768",fontWeight:800}}>SECURE WORKSPACE ACCESS</div><h1 style={{fontSize:36,margin:"12px 0"}}>어떤 계정으로 이용하시나요?</h1><p style={{color:"#777b6d",lineHeight:1.8}}>계정 유형에 따라 전용 업무 화면과 조회 가능한 정보가 다르게 제공됩니다.</p></div><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:18}}>{roles.map(r=>{const Icon=r.icon;return <Link key={r.href} href={r.href} style={{textDecoration:"none",color:"inherit",background:"#fffefa",border:"1px solid #e5e1d5",borderRadius:18,padding:24,display:"flex",flexDirection:"column",minHeight:330,boxShadow:"0 8px 24px #343b3008"}}><div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><span style={{background:r.tone==="olive"?"#e9eddf":r.tone==="blue"?"#e5edf3":"#f3e9df",padding:13,borderRadius:13}}><Icon size={25}/></span><span style={{fontSize:10,letterSpacing:2,color:"#999"}}>DEMO ACCESS</span></div><h2 style={{fontSize:22,margin:"24px 0 5px"}}>{r.title}</h2><b style={{fontSize:12,color:"#7d866c"}}>{r.subtitle}</b><p style={{fontSize:13,lineHeight:1.8,color:"#777b70",minHeight:68}}>{r.desc}</p><ul style={{paddingLeft:18,fontSize:12,lineHeight:2,color:"#555d4e"}}>{r.bullets.map(x=><li key={x}>{x}</li>)}</ul><div style={{marginTop:"auto",paddingTop:20,borderTop:"1px solid #eee",display:"flex",justifyContent:"space-between",fontWeight:700,fontSize:13}}>데모 서비스 입장 <ArrowRight size={17}/></div></Link>})}</div><div style={{marginTop:24,background:"#e9eddf",borderRadius:12,padding:16,fontSize:12,color:"#626b57",display:"flex",gap:10,alignItems:"center"}}><ShieldCheck size={18}/> 시연용 계정 선택 화면입니다. 실제 운영 로그인·본인 인증·서버 권한 검증은 별도 구현이 필요합니다.</div></div></main>}

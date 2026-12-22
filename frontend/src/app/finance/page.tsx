@@ -2,14 +2,17 @@
 
 import {useEffect,useState} from "react";
 
-const API=process.env.NEXT_PUBLIC_API_URL||"http://localhost:8001"\;
+const API=process.env.NEXT_PUBLIC_API_URL||"http://localhost:8001";
 
 export default function FinancePage(){
   const [data,setData]=useState<any>(null);
   const [invoices,setInvoices]=useState<any[]>([]);
   const [expenses,setExpenses]=useState<any[]>([]);
   const [settlements,setSettlements]=useState<any[]>([]);
-  const [month,setMonth]=useState(new Date().toISOString().slice(0,7));
+  const [month,setMonth]=useState("");
+  useEffect(() => {
+    setMonth(new Date().toISOString().slice(0,7));
+  }, []);
   const [notice,setNotice]=useState("");
 
   const [customer,setCustomer]=useState("");
@@ -237,15 +240,3 @@ const muted:React.CSSProperties={color:"#898b7c",fontSize:12};
 const noticeStyle:React.CSSProperties={background:"#e9eee2",padding:13,borderRadius:8};
 const table:React.CSSProperties={width:"100%",borderCollapse:"collapse",fontSize:13};
 const row:React.CSSProperties={display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,padding:13,borderBottom:"1px solid #eee9de",flexWrap:"wrap"};
-</TSX
-
-# ==========================================
-# 5. FRONTEND NAVIGATION
-# ==========================================
-
-mkdir -p frontend/src/app/finance
-
-cat > frontend/src/app/finance/layout.tsx <<'TSX'
-export default function FinanceLayout({children}:{children:React.ReactNode}){
-  return children;
-}

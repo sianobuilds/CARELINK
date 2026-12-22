@@ -106,7 +106,6 @@ const config: Record<string,{title:string;description:string;button:string;colum
   visits:{title:"방문 일정",description:"일별 방문 일정과 간호사 배정, 방문 진행 상태를 관리합니다.",button:"방문 일정 등록",columns:["방문 대상","담당 간호사","서비스 유형","방문일","상태"],fields:["환자 이름","담당 간호사","서비스 유형","방문 시간"]},
   jobs:{title:"채용 공고",description:"센터의 간호 인력 수요와 채용 조건을 등록하고 관리합니다.",button:"구인 공고 등록",columns:["공고명","고용 조건","전문 분야","등록일","상태"],fields:["공고 제목","고용 형태","전문 분야","근무 지역"]},
   applications:{title:"지원자 관리",description:"간호사 지원서를 검토하고 채용 단계를 관리합니다.",button:"지원자 등록",columns:["지원자","경력","지원 분야","지원일","상태"],fields:["지원자 이름","경력","지원 분야","소개"]},
-  records:{title:"방문 기록",description:"방문 수행 내역, 간호 기록 및 활력징후를 확인합니다.",button:"기록 작성",columns:["방문 대상","담당 간호사","기록 유형","작성일","상태"],fields:["환자 이름","담당 간호사","기록 유형","특이사항"]},
   records:{title:"방문 기록",description:"간호 수행 내역, 활력징후 및 방문 결과를 관리합니다.",button:"기록 작성",columns:["방문 대상","담당 간호사","기록 유형","작성일","상태"],fields:["환자 이름","담당 간호사","기록 유형","특이사항"]},
   documents:{title:"문서 관리",description:"방문간호지시서, 자격 증빙, 서비스 계약 및 동의서를 관리합니다.",button:"문서 등록",columns:["문서명","대상","문서 유형","등록일","상태"],fields:["문서명","대상자","문서 유형","비고"]},
   settlements:{title:"정산 및 통계",description:"방문 실적, 인력 운영 현황 및 센터별 운영 지표를 확인합니다.",button:"통계 내보내기",columns:["항목","대상","분류","기준일","상태"],fields:["항목명","대상","분류","설명"]},
@@ -133,6 +132,7 @@ export default function Workspace(){
   const [form,setForm] = useState(["","","",""]);
   const [mobileOpen,setMobileOpen] = useState(false);
   const [notice,setNotice] = useState("");
+  const [docPreview,setDocPreview] = useState(false);
 
   useEffect(()=>{
     try {
@@ -324,7 +324,7 @@ export default function Workspace(){
                   <span className="result-count">총 <b>{filtered.length}</b>건</span>
                 </div>
                 <div className="table-wrap"><table className="data-table"><thead><tr>{page.columns.map(c=><th key={c}>{c}</th>)}<th>관리</th></tr></thead>
-                  <tbody>{filtered.map(item=><tr key={item.id}>
+                  <tbody>{filtered.map(item=><tr key={item.id} onClick={()=>{if(active==="documents"){setSelected(item);setDocPreview(true);}}} style={active==="documents"?{cursor:"pointer"}:{}}>
                     <td><b>{item.name}</b><small>{item.id} · {item.sub}</small></td>
                     <td>{item.category}</td><td>{item.detail}</td><td>{item.date}</td>
                     <td><button className={`status ${statusClass(item.status)} status-button`} onClick={()=>updateStatus(item)}>{item.status} <ChevronDown size={12}/></button></td>
@@ -342,6 +342,14 @@ export default function Workspace(){
           )}
         </div>
       </main>
+
+      {docPreview&&selected&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setDocPreview(false)}}>
+        <section className="edit-modal demo-modal" onClick={e=>e.stopPropagation()}>
+          <div className="modal-heading"><div><span className="eyebrow">CARELINK / DOCUMENT PREVIEW</span><h2>{selected.name}</h2></div><button onClick={()=>setDocPreview(false)}><X/></button></div>
+          <div className="document-preview"><div className="preview-top"><span>CARELINK · VISITING NURSING CARE</span><span>{selected.id}</span></div><div className="preview-paper"><div className="paper-brand">CARELINK <small>VISITING NURSING CARE</small></div><h3>{selected.name}</h3><p className="paper-sub">방문간호 서비스 관련 업무 문서 · 시연용 샘플</p><div className="paper-line"/><p><b>대상자</b>　{selected.sub}</p><p><b>문서 유형</b>　{selected.category}</p><p><b>등록일</b>　{selected.date}</p><p><b>문서 상태</b>　{selected.status}</p><div className="paper-line"/><p className="paper-detail">{selected.detail}</p><div className="paper-stamp">DEMO COPY</div><div className="paper-sign">확인 담당자 __________________</div></div></div>
+          <div className="modal-actions"><button className="secondary-button" onClick={()=>setNotice("시연용 문서 다운로드는 샘플 문서 미리보기로 제공됩니다.")}>문서 다운로드</button><button className="primary-button" onClick={()=>setDocPreview(false)}>닫기</button></div>
+        </section>
+      </div>}
 
       {modal&&page&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setModal(false)}}>
         <form className="edit-modal" onSubmit={saveItem}>

@@ -19,3 +19,25 @@
 **/uploads/
 **/.pytest_cache/
 **/.mypy_cache/
+
+# Deployment exclusions
+node_modules/
+.next/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+*.zip
+*.backup
+*.logo-backup
+*.resume-backup
+*.applicant-backup
+frontend_guardian_backup/
+backend/uploads/
+.DS_Store
